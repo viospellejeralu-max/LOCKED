@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locked</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #e0e0e0;
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 60px 40px;
+            border-radius: 10px;
+            border: 2px solid #555;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #999;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .sad-face {
+            font-size: 5em;
+            margin: 20px 0;
+            opacity: 0.8;
+        }
+
+        p {
+            font-size: 1em;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #555;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            border-radius: 5px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #888;
+            background: #252525;
+            box-shadow: 0 0 10px rgba(200, 200, 200, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #333 0%, #1a1a1a 100%);
+            color: #b0b0b0;
+            border: 2px solid #666;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #444 0%, #222 100%);
+            border-color: #999;
+            color: #e0e0e0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .error {
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 15px;
+            display: none;
+            opacity: 0.7;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .hint {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 3px solid #666;
+            padding: 12px 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-size: 0.95em;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        .hint-label {
+            color: #aaa;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LOCKED</h1>
+        <div class="sad-face">︵</div>
+        <p>This place feels empty without the right key</p>
+
+        <div class="hint">
+            <span class="hint-label">💡 Hint:</span>
+            It's the date of our first filming in Mapeh
+        </div>
+        
+        <form id="passwordForm">
+            <div class="form-group">
+                <input type="password" id="passwordInput" placeholder="Enter password..." required>
+            </div>
+            <button type="submit">Unlock</button>
+        </form>
+        
+        <div class="error" id="errorMsg">✗ Wrong password, try again</div>
+    </div>
+
+    <script>
+        const passwordForm = document.getElementById("passwordForm");
+        const passwordInput = document.getElementById("passwordInput");
+        const errorMsg = document.getElementById("errorMsg");
+
+        // Valid date variations for 2025/12/21 (December 21, 2025)
+        const validPasswords = [
+            // Numeric variations
+            "2025/12/21", "2025/21/12", "2025-12-21", "2025-21-12",
+            "12/21/2025", "21/12/2025", "12-21-2025", "21-12-2025",
+            "20251221", "20252112", "12212025", "21122025",
+            "12.21.2025", "21.12.2025", "2025.12.21", "2025.21.12",
+            
+            // Text-based variations (with commas)
+            "December 21, 2025", "december 21, 2025",
+            "December 21 2025", "december 21 2025",
+            "21 December 2025", "21 december 2025",
+            "21 December, 2025", "21 december, 2025",
+            "Dec 21, 2025", "dec 21, 2025",
+            "Dec 21 2025", "dec 21 2025",
+            "21 Dec 2025", "21 dec 2025",
+            "21 Dec, 2025", "21 dec, 2025",
+            
+            // Alternative text variations
+            "December 21st 2025", "december 21st 2025",
+            "December 21st, 2025", "december 21st, 2025",
+            "21st December 2025", "21st december 2025",
+            "21st December, 2025", "21st december, 2025",
+            "Dec 21st 2025", "dec 21st 2025",
+            "Dec 21st, 2025", "dec 21st, 2025",
+            "21st Dec 2025", "21st dec 2025",
+            "21st Dec, 2025", "21st dec, 2025"
+        ];
+
+        passwordForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            if (validPasswords.includes(passwordInput.value)) {
+                window.location.href = "so/Page2.html";
+            } else {
+                errorMsg.classList.add("show");
+                passwordInput.value = "";
+                passwordInput.focus();
+                
+                setTimeout(() => {
+                    errorMsg.classList.remove("show");
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
